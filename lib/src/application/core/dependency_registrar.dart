@@ -40,7 +40,7 @@ class DependencyRegistrar {
     ChangeNotifierProvider(create: (context) => ThemeProvider()),
     ChangeNotifierProvider(create: (context) => getIt<OtpProvider>()),
     ChangeNotifierProvider(create: (context) => AppUpdateProvider()),
-
+    ChangeNotifierProvider(create: (context) => getIt<TableProvider>()),
   ];
 
   static Future<void> initializeAllProviders(BuildContext context) async {

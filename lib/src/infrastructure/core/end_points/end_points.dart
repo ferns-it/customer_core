@@ -14,8 +14,8 @@ class Endpoints {
     return AppEnvironment.current == AppEnv.dev
         ? _kDevBaseUrl
         : AppEnvironment.current == AppEnv.demo
-            ? _kDemoBaseUrl
-            : _kBaseUrl;
+        ? _kDemoBaseUrl
+        : _kBaseUrl;
   }
 
   // User endpoints
@@ -125,6 +125,8 @@ class Endpoints {
       'shop/user/diningtable/reservation/createpaymentintent';
   static const String kDiningTableReservationHistory =
       'shop/user/diningtable/reservation/history/';
+  static const String kDiningTableReservationSettings =
+      'shop/user/diningtable/reservation/settings/';
 
   // Checkout endpoints
   static const String kCompleteOrder = 'shop/user/checkout/complete';

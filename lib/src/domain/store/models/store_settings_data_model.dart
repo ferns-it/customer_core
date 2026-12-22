@@ -147,8 +147,9 @@ class StoreSettingsDataModel {
       'hash': hash,
       'smsVerification': smsVerification,
       'emailVerification': emailVerification,
-      'smsAvailableCountries':
-          smsAvailableCountries.map((x) => x.toMap()).toList(),
+      'smsAvailableCountries': smsAvailableCountries
+          .map((x) => x.toMap())
+          .toList(),
     };
   }
 
@@ -157,29 +158,36 @@ class StoreSettingsDataModel {
       id: map['id'] != null ? map['id'] as String : null,
       name: map['name'] != null ? map['name'] as String : null,
       email: map['email'] != null ? map['email'] as String : null,
-      countryCode:
-          map['countryCode'] != null ? map['countryCode'] as String : null,
+      countryCode: map['countryCode'] != null
+          ? map['countryCode'] as String
+          : null,
       available: map['available'] != null ? map['available'] as bool : null,
-      shopStatus:
-          map['shopStatus'] != null ? map['shopStatus'] as String : null,
+      shopStatus: map['shopStatus'] != null
+          ? map['shopStatus'] as String
+          : null,
       mobile: map['mobile'] != null ? map['mobile'] as String : null,
       image: map['image'] != null ? map['image'] as String : null,
       deliveryInfo: map['deliveryInfo'] != null
           ? StoreDeliverySettingsInfo.fromMap(
-              map['deliveryInfo'] as Map<String, dynamic>)
+              map['deliveryInfo'] as Map<String, dynamic>,
+            )
           : null,
-      themeTitle:
-          map['themeTitle'] != null ? map['themeTitle'] as String : null,
-      themeBanner:
-          map['themeBanner'] != null ? map['themeBanner'] as String : null,
+      themeTitle: map['themeTitle'] != null
+          ? map['themeTitle'] as String
+          : null,
+      themeBanner: map['themeBanner'] != null
+          ? map['themeBanner'] as String
+          : null,
       themeLogo: map['themeLogo'] != null ? map['themeLogo'] as String : null,
-      primaryColor:
-          map['primaryColor'] != null ? map['primaryColor'] as String : null,
+      primaryColor: map['primaryColor'] != null
+          ? map['primaryColor'] as String
+          : null,
       SecondaryColor: map['SecondaryColor'] != null
           ? map['SecondaryColor'] as String
           : null,
-      buttonColor:
-          map['buttonColor'] != null ? map['buttonColor'] as String : null,
+      buttonColor: map['buttonColor'] != null
+          ? map['buttonColor'] as String
+          : null,
       buttonHoverColor: map['buttonHoverColor'] != null
           ? map['buttonHoverColor'] as String
           : null,
@@ -187,17 +195,21 @@ class StoreSettingsDataModel {
       linkHoverColor: map['linkHoverColor'] != null
           ? map['linkHoverColor'] as String
           : null,
-      headerColor:
-          map['headerColor'] != null ? map['headerColor'] as String : null,
-      footerColor:
-          map['footerColor'] != null ? map['footerColor'] as String : null,
+      headerColor: map['headerColor'] != null
+          ? map['headerColor'] as String
+          : null,
+      footerColor: map['footerColor'] != null
+          ? map['footerColor'] as String
+          : null,
       tableReservationSettings: map['tableReservationSettings'] != null
           ? StoreTableReservationSettings.fromMap(
-              map['tableReservationSettings'] as Map<String, dynamic>)
+              map['tableReservationSettings'] as Map<String, dynamic>,
+            )
           : null,
       producctUISettings: map['producctUISettings'] != null
           ? StoreProductUISettings.fromMap(
-              map['producctUISettings'] as Map<String, dynamic>)
+              map['producctUISettings'] as Map<String, dynamic>,
+            )
           : null,
       hash: map['hash'] != null ? map['hash'] as String : null,
       smsVerification: map['smsVerification'] != null
@@ -209,8 +221,9 @@ class StoreSettingsDataModel {
       smsAvailableCountries: List<SmsAvailableCountriesData>.from(
         (map['smsAvailableCountries'] as List<dynamic>)
             .map<SmsAvailableCountriesData>(
-          (x) => SmsAvailableCountriesData.fromMap(x as Map<String, dynamic>),
-        ),
+              (x) =>
+                  SmsAvailableCountriesData.fromMap(x as Map<String, dynamic>),
+            ),
       ),
     );
   }
@@ -219,7 +232,8 @@ class StoreSettingsDataModel {
 
   factory StoreSettingsDataModel.fromJson(String source) =>
       StoreSettingsDataModel.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() {
@@ -332,7 +346,8 @@ class StoreFixedDeliveryLocationSettings {
 
   factory StoreFixedDeliveryLocationSettings.fromJson(String source) =>
       StoreFixedDeliveryLocationSettings.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() =>
@@ -381,6 +396,7 @@ class StoreDeliverySettingsInfo {
   final String? onlinePaymentMinAmount;
   final String? dispatchMessage;
   final String? fixedDeliveryCharge;
+  final String? allowGuest_Reservation;
   final String? updated_at;
   final String? update_source;
   final String? update_device;
@@ -418,6 +434,7 @@ class StoreDeliverySettingsInfo {
     this.onlinePaymentMinAmount,
     this.dispatchMessage,
     this.fixedDeliveryCharge,
+    this.allowGuest_Reservation,
     this.updated_at,
     this.update_source,
     this.update_device,
@@ -456,6 +473,7 @@ class StoreDeliverySettingsInfo {
     String? onlinePaymentMinAmount,
     String? dispatchMessage,
     String? fixedDeliveryCharge,
+    String? allowGuest_Reservation,
     String? updated_at,
     String? update_source,
     String? update_device,
@@ -498,6 +516,8 @@ class StoreDeliverySettingsInfo {
           onlinePaymentMinAmount ?? this.onlinePaymentMinAmount,
       dispatchMessage: dispatchMessage ?? this.dispatchMessage,
       fixedDeliveryCharge: fixedDeliveryCharge ?? this.fixedDeliveryCharge,
+      allowGuest_Reservation:
+          allowGuest_Reservation ?? this.allowGuest_Reservation,
       updated_at: updated_at ?? this.updated_at,
       update_source: update_source ?? this.update_source,
       update_device: update_device ?? this.update_device,
@@ -539,13 +559,15 @@ class StoreDeliverySettingsInfo {
       'onlinePaymentMinAmount': onlinePaymentMinAmount,
       'dispatchMessage': dispatchMessage,
       'fixedDeliveryCharge': fixedDeliveryCharge,
+      'allowGuest_Reservation': allowGuest_Reservation,
       'updated_at': updated_at,
       'update_source': update_source,
       'update_device': update_device,
       'update_device_id': update_device_id,
       'update_details': update_details,
-      'FixedDeliveryLocationList':
-          FixedDeliveryLocationList?.map((x) => x.toMap()).toList(),
+      'FixedDeliveryLocationList': FixedDeliveryLocationList?.map(
+        (x) => x.toMap(),
+      ).toList(),
     };
   }
 
@@ -553,13 +575,16 @@ class StoreDeliverySettingsInfo {
     return StoreDeliverySettingsInfo(
       id: map['id'] != null ? map['id'] as String : null,
       shopId: map['shopId'] != null ? map['shopId'] as String : null,
-      shopPostcode:
-          map['shopPostcode'] != null ? map['shopPostcode'] as String : null,
-      currencyType:
-          map['currencyType'] != null ? map['currencyType'] as String : null,
+      shopPostcode: map['shopPostcode'] != null
+          ? map['shopPostcode'] as String
+          : null,
+      currencyType: map['currencyType'] != null
+          ? map['currencyType'] as String
+          : null,
       takeAway: map['takeAway'] != null ? map['takeAway'].toString() : null,
-      homeDelivery:
-          map['homeDelivery'] != null ? map['homeDelivery'].toString() : null,
+      homeDelivery: map['homeDelivery'] != null
+          ? map['homeDelivery'].toString()
+          : null,
       shopOpen_temp_off: map['shopOpen_temp_off'] != null
           ? map['shopOpen_temp_off'] as String
           : null,
@@ -587,10 +612,12 @@ class StoreDeliverySettingsInfo {
       minAmtForHomDelvryDiscnt: map['minAmtForHomDelvryDiscnt'] != null
           ? map['minAmtForHomDelvryDiscnt'] as String
           : null,
-      distanceType:
-          map['distanceType'] != null ? map['distanceType'] as String : null,
-      freeDelivery:
-          map['freeDelivery'] != null ? map['freeDelivery'] as String : null,
+      distanceType: map['distanceType'] != null
+          ? map['distanceType'] as String
+          : null,
+      freeDelivery: map['freeDelivery'] != null
+          ? map['freeDelivery'] as String
+          : null,
       freeDeliveryRadius: map['freeDeliveryRadius'] != null
           ? map['freeDeliveryRadius'] as String
           : null,
@@ -603,8 +630,9 @@ class StoreDeliverySettingsInfo {
       minDeliveryCharge: map['minDeliveryCharge'] != null
           ? map['minDeliveryCharge'] as String
           : null,
-      ratePerMile:
-          map['ratePerMile'] != null ? map['ratePerMile'] as String : null,
+      ratePerMile: map['ratePerMile'] != null
+          ? map['ratePerMile'] as String
+          : null,
       maxDeliveryRadius: map['maxDeliveryRadius'] != null
           ? map['maxDeliveryRadius'] as String
           : null,
@@ -624,12 +652,18 @@ class StoreDeliverySettingsInfo {
       fixedDeliveryCharge: map['fixedDeliveryCharge'] != null
           ? map['fixedDeliveryCharge'] as String
           : null,
-      updated_at:
-          map['updated_at'] != null ? map['updated_at'] as String : null,
-      update_source:
-          map['update_source'] != null ? map['update_source'] as String : null,
-      update_device:
-          map['update_device'] != null ? map['update_device'] as String : null,
+      allowGuest_Reservation: map['allowGuest_Reservation'] != null
+          ? map['allowGuest_Reservation'] as String
+          : null,
+      updated_at: map['updated_at'] != null
+          ? map['updated_at'] as String
+          : null,
+      update_source: map['update_source'] != null
+          ? map['update_source'] as String
+          : null,
+      update_device: map['update_device'] != null
+          ? map['update_device'] as String
+          : null,
       update_device_id: map['update_device_id'] != null
           ? map['update_device_id'] as String
           : null,
@@ -640,9 +674,10 @@ class StoreDeliverySettingsInfo {
           ? List<StoreFixedDeliveryLocationSettings>.from(
               (map['FixedDeliveryLocationList'] as List<dynamic>)
                   .map<StoreFixedDeliveryLocationSettings?>(
-                (x) => StoreFixedDeliveryLocationSettings.fromMap(
-                    x as Map<String, dynamic>),
-              ),
+                    (x) => StoreFixedDeliveryLocationSettings.fromMap(
+                      x as Map<String, dynamic>,
+                    ),
+                  ),
             )
           : null,
     );
@@ -652,11 +687,12 @@ class StoreDeliverySettingsInfo {
 
   factory StoreDeliverySettingsInfo.fromJson(String source) =>
       StoreDeliverySettingsInfo.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() {
-    return 'StoreDeliverySettingsInfo(id: $id, shopId: $shopId, shopPostcode: $shopPostcode, currencyType: $currencyType, takeAway: $takeAway, homeDelivery: $homeDelivery, shopOpen_temp_off: $shopOpen_temp_off, takeAway_temp_off: $takeAway_temp_off, homeDelivery_temp_off: $homeDelivery_temp_off, discountTakeAway: $discountTakeAway, minAmtForTakAwayDiscnt: $minAmtForTakAwayDiscnt, deliveryMinAmount: $deliveryMinAmount, deliveryMinAmountType: $deliveryMinAmountType, discountHomeDelivery: $discountHomeDelivery, minAmtForHomDelvryDiscnt: $minAmtForHomDelvryDiscnt, distanceType: $distanceType, freeDelivery: $freeDelivery, freeDeliveryRadius: $freeDeliveryRadius, freeDeliveryMinOrder: $freeDeliveryMinOrder, deliveryChargeType: $deliveryChargeType, minDeliveryCharge: $minDeliveryCharge, ratePerMile: $ratePerMile, maxDeliveryRadius: $maxDeliveryRadius, preOrder: $preOrder, preOrderBefore: $preOrderBefore, minWaitingTime: $minWaitingTime, onlinePaymentMinAmount: $onlinePaymentMinAmount, dispatchMessage: $dispatchMessage, fixedDeliveryCharge: $fixedDeliveryCharge, updated_at: $updated_at, update_source: $update_source, update_device: $update_device, update_device_id: $update_device_id, update_details: $update_details, FixedDeliveryLocationList: $FixedDeliveryLocationList)';
+    return 'StoreDeliverySettingsInfo(id: $id, shopId: $shopId, shopPostcode: $shopPostcode, currencyType: $currencyType, takeAway: $takeAway, homeDelivery: $homeDelivery, shopOpen_temp_off: $shopOpen_temp_off, takeAway_temp_off: $takeAway_temp_off, homeDelivery_temp_off: $homeDelivery_temp_off, discountTakeAway: $discountTakeAway, minAmtForTakAwayDiscnt: $minAmtForTakAwayDiscnt, deliveryMinAmount: $deliveryMinAmount, deliveryMinAmountType: $deliveryMinAmountType, discountHomeDelivery: $discountHomeDelivery, minAmtForHomDelvryDiscnt: $minAmtForHomDelvryDiscnt, distanceType: $distanceType, freeDelivery: $freeDelivery, freeDeliveryRadius: $freeDeliveryRadius, freeDeliveryMinOrder: $freeDeliveryMinOrder, deliveryChargeType: $deliveryChargeType, minDeliveryCharge: $minDeliveryCharge, ratePerMile: $ratePerMile, maxDeliveryRadius: $maxDeliveryRadius, preOrder: $preOrder, preOrderBefore: $preOrderBefore, minWaitingTime: $minWaitingTime, onlinePaymentMinAmount: $onlinePaymentMinAmount, dispatchMessage: $dispatchMessage, fixedDeliveryCharge: $fixedDeliveryCharge,allowGuest_Reservation:$allowGuest_Reservation, updated_at: $updated_at, update_source: $update_source, update_device: $update_device, update_device_id: $update_device_id, update_details: $update_details, FixedDeliveryLocationList: $FixedDeliveryLocationList)';
   }
 
   @override
@@ -692,6 +728,7 @@ class StoreDeliverySettingsInfo {
         other.onlinePaymentMinAmount == onlinePaymentMinAmount &&
         other.dispatchMessage == dispatchMessage &&
         other.fixedDeliveryCharge == fixedDeliveryCharge &&
+        other.allowGuest_Reservation == allowGuest_Reservation &&
         other.updated_at == updated_at &&
         other.update_source == update_source &&
         other.update_device == update_device &&
@@ -731,6 +768,7 @@ class StoreDeliverySettingsInfo {
         onlinePaymentMinAmount.hashCode ^
         dispatchMessage.hashCode ^
         fixedDeliveryCharge.hashCode ^
+        allowGuest_Reservation.hashCode ^
         updated_at.hashCode ^
         update_source.hashCode ^
         update_device.hashCode ^
@@ -773,12 +811,15 @@ class StoreTableReservationSettings {
 
   factory StoreTableReservationSettings.fromMap(Map<String, dynamic> map) {
     return StoreTableReservationSettings(
-      haveAdvance:
-          map['haveAdvance'] != null ? map['haveAdvance'] as String : null,
-      advanceAmount:
-          map['advanceAmount'] != null ? map['advanceAmount'] as String : null,
-      advanceType:
-          map['advanceType'] != null ? map['advanceType'] as String : null,
+      haveAdvance: map['haveAdvance'] != null
+          ? map['haveAdvance'] as String
+          : null,
+      advanceAmount: map['advanceAmount'] != null
+          ? map['advanceAmount'] as String
+          : null,
+      advanceType: map['advanceType'] != null
+          ? map['advanceType'] as String
+          : null,
     );
   }
 
@@ -786,7 +827,8 @@ class StoreTableReservationSettings {
 
   factory StoreTableReservationSettings.fromJson(String source) =>
       StoreTableReservationSettings.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() =>
@@ -809,29 +851,24 @@ class StoreTableReservationSettings {
 class StoreProductUISettings {
   final Map<String, String>? spicelevelIcons;
 
-  const StoreProductUISettings({
-    this.spicelevelIcons,
-  });
+  const StoreProductUISettings({this.spicelevelIcons});
 
-  StoreProductUISettings copyWith({
-    Map<String, String>? spicelevelIcons,
-  }) {
+  StoreProductUISettings copyWith({Map<String, String>? spicelevelIcons}) {
     return StoreProductUISettings(
       spicelevelIcons: spicelevelIcons ?? this.spicelevelIcons,
     );
   }
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'spicelevelIcons': spicelevelIcons,
-    };
+    return <String, dynamic>{'spicelevelIcons': spicelevelIcons};
   }
 
   factory StoreProductUISettings.fromMap(Map<String, dynamic> map) {
     return StoreProductUISettings(
       spicelevelIcons: map['spicelevelIcons'] != null
           ? Map<String, String>.from(
-              map['spicelevelIcons'] as Map<String, dynamic>)
+              map['spicelevelIcons'] as Map<String, dynamic>,
+            )
           : null,
     );
   }
@@ -840,7 +877,8 @@ class StoreProductUISettings {
 
   factory StoreProductUISettings.fromJson(String source) =>
       StoreProductUISettings.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() =>
@@ -861,11 +899,7 @@ class SmsAvailableCountriesData {
   final String? iso;
   final String? name;
   final String? code;
-  SmsAvailableCountriesData({
-    this.iso,
-    this.name,
-    this.code,
-  });
+  SmsAvailableCountriesData({this.iso, this.name, this.code});
 
   SmsAvailableCountriesData copyWith({
     String? iso,
@@ -880,11 +914,7 @@ class SmsAvailableCountriesData {
   }
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'iso': iso,
-      'name': name,
-      'code': code,
-    };
+    return <String, dynamic>{'iso': iso, 'name': name, 'code': code};
   }
 
   factory SmsAvailableCountriesData.fromMap(Map<String, dynamic> map) {
@@ -899,7 +929,8 @@ class SmsAvailableCountriesData {
 
   factory SmsAvailableCountriesData.fromJson(String source) =>
       SmsAvailableCountriesData.fromMap(
-          json.decode(source) as Map<String, dynamic>);
+        json.decode(source) as Map<String, dynamic>,
+      );
 
   @override
   String toString() =>

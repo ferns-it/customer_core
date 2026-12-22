@@ -445,6 +445,10 @@ class $LibAssetsImagesGen {
 class $LibAssetsLottieGen {
   const $LibAssetsLottieGen();
 
+  /// File path: lib/assets/lottie/calendar.json
+  LottieGenImage get calendar =>
+      const LottieGenImage('lib/assets/lottie/calendar.json');
+
   /// File path: lib/assets/lottie/category-icon-lottie-grey.json
   LottieGenImage get categoryIconLottieGrey =>
       const LottieGenImage('lib/assets/lottie/category-icon-lottie-grey.json');
@@ -491,6 +495,7 @@ class $LibAssetsLottieGen {
 
   /// List of all assets
   List<LottieGenImage> get values => [
+    calendar,
     categoryIconLottieGrey,
     categoryIconLottie,
     historyIconLottieGrey,
